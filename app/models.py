@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Optional  # ← ADD THIS
+from typing import Optional
 from uuid import UUID, uuid4
 
 from sqlalchemy import Boolean, DateTime, String, Text, Uuid
@@ -17,8 +17,8 @@ class Snippet(Base):
     content: Mapped[str] = mapped_column(Text, nullable=False)
     title: Mapped[Optional[str]] = mapped_column(
         String(255), nullable=True
-    )  # ← FIXED
-    language: Mapped[Optional[str]] = mapped_column(  # ← FIXED
+    )
+    language: Mapped[Optional[str]] = mapped_column(
         String(50), nullable=True, index=True
     )
     is_public: Mapped[bool] = mapped_column(
@@ -29,7 +29,7 @@ class Snippet(Base):
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
-    expires_at: Mapped[Optional[datetime]] = mapped_column(  # ← FIXED
+    expires_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
         index=True,
